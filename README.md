@@ -8,7 +8,11 @@ Fire TV Stick Lite hardware.
 
 ## Preview (Fire TV Stick Lite)
 
-![Fire TV PDF Viewer rendering PDF on Fire TV](assets/preview.png)
+![Fire TV PDF Viewer with On-Screen Options Menu](assets/preview.png)
+
+| Reading View | On-Screen Menu (Real Capture) |
+|---|---|
+| ![Clean Reading View](assets/preview-reading.png) | ![Fire TV Menu Options](assets/preview-menu.png) |
 
 ### v1.2 — speed + last-page restore (Stick Lite tuning)
 
