@@ -3,3 +3,8 @@ build/
 app/build/
 local.properties
 *.apk
+
+# Local secrets & env
+.env
+.env.*
+!.env.example
