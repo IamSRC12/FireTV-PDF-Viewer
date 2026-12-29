@@ -40,11 +40,7 @@ class PdfEngine {
 
         val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "webp", "bmp", "gif")
 
-        fun isImageName(name: String?): Boolean {
-            if (name == null) return false
-            val ext = name.substringAfterLast('.', "").lowercase()
-            return ext in IMAGE_EXTENSIONS
-        }
+        fun isImageName(name: String?): Boolean = PdfGeometry.isImageName(name)
     }
 
     private val renderLock = Any()
@@ -115,7 +111,7 @@ class PdfEngine {
     // ---------------- cache / geometry ----------------
 
     fun cacheKey(page: Int, logicalScale: Float): String =
-        if (isImageMode) "img@$page" else "$page@${(logicalScale * 20f).roundToInt()}"
+        PdfGeometry.cacheKey(page, logicalScale, isImageMode)
 
     fun getCached(page: Int, logicalScale: Float): Bitmap? = cache.get(cacheKey(page, logicalScale))
 
@@ -124,12 +120,8 @@ class PdfEngine {
     fun imageFileAt(page: Int): File? =
         if (isImageMode && page in 1..imageFiles.size) imageFiles[page - 1] else null
 
-    fun actualRenderScale(pw: Float, ph: Float, logicalScale: Float): Float {
-        if (pw <= 0f || ph <= 0f) return 0.01f
-        var s = min(logicalScale, MAX_BITMAP_W / pw)
-        s = min(s, sqrt(MAX_BITMAP_PX / (pw * ph)))
-        return s.coerceAtLeast(0.01f)
-    }
+    fun actualRenderScale(pw: Float, ph: Float, logicalScale: Float): Float =
+        PdfGeometry.actualRenderScale(pw, ph, logicalScale, MAX_BITMAP_W, MAX_BITMAP_PX)
 
     // ---------------- requests ----------------
 

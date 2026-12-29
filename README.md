@@ -1,9 +1,15 @@
 # PdfViewer — Fire TV APK
 
+[![CI](https://github.com/IamSRC12/FireTV-PDF-Viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/IamSRC12/FireTV-PDF-Viewer/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/IamSRC12/FireTV-PDF-Viewer?style=flat-square)](https://github.com/IamSRC12/FireTV-PDF-Viewer/releases/latest)
+[![License](https://img.shields.io/github/license/IamSRC12/FireTV-PDF-Viewer?style=flat-square)](LICENSE)
+
 Native Android TV PDF viewer (Kotlin, framework-only — no AndroidX/Leanback
 dependencies, ~910 KB APK). Uses the platform `PdfRenderer` with an LRU bitmap
 cache and background pre-rendering of neighbouring pages for instant turns on
 Fire TV Stick Lite hardware.
+
+- **[Download Latest Release (`v1.2.0`)](https://github.com/IamSRC12/FireTV-PDF-Viewer/releases/latest)** · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
 
 ## Preview (Fire TV Stick Lite)
